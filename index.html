@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiji Campus Bus & Weather Dashboard</title>
+    
+    <!-- CSS STYLING SECTION -->
+    <style>
+        /* General page layout using a clean, modern color scheme inspired by Fiji's tropical climate */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e0f2f1; /* Light tropical teal tint */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Container box maximizing card presentation aesthetics */
+        .dashboard-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        /* Dashboard main heading */
+        h1 {
+            color: #00796b; /* Vibrant ocean green accent */
+            font-size: 24px;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #b2dfdb;
+            padding-bottom: 10px;
+        }
+
+        /* Styling for section groupings */
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        /* Label layout styling */
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        /* Input budget element adjustments */
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        /* Action button style */
+        button {
+            width: 100%;
+            background-color: #00897b;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Hover effect to enrich interactive feel */
+        button:hover {
+            background-color: #00695c;
+        }
+
+        /* Typography highlighting calculation results and error states */
+        #result-display {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #004d40;
+            text-align: center;
+        }
+
+        /* Today's Weather specific box */
+        .weather-box {
+            border-left: 5px solid #0288d1; /* Blue sidebar element signifying atmospheric/sky conditions */
+            background-color: #e1f5fe;
+        }
+
+        .weather-title {
+            color: #01579b;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .weather-detail {
+            font-size: 15px;
+            color: #455a64;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML DASHBOARD LAYOUT -->
+    <div class="dashboard-container">
+        <h1>Fiji Campus Bus & Weather Dashboard</h1>
+
+        <!-- Bus Fare Calculator Subsection -->
+        <div class="section">
+            <label for="budgetInput">Enter Bus Fare Budget (FJD):</label>
+            <input type="number" id="budgetInput" placeholder="e.g. 15.00" min="0" step="0.01">
+            <button onclick="calculateRides()">Calculate Bus Rides</button>
+            <div id="result-display"></div>
+        </div>
+
+        <!-- Today's Weather Box Container -->
+        <div class="section weather-box">
+            <div class="weather-title">📍 Today's Weather in Suva</div>
+            <div class="weather-detail"><strong>Condition:</strong> Cloudy / Broken Clouds</div>
+            <div class="weather-detail"><strong>Temperature:</strong> 24°C / 19°C</div>
+            <div class="weather-detail"><strong>Precipitation:</strong> 10% Chance of Rain</div>
+            <div class="weather-detail"><strong>Wind:</strong> 13 mph East</div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT PROGRAM LOGIC -->
+    <script>
+        /**
+         * Function executed when clicking the calculation button.
+         * Contains structural validation requested on page 5 of your lab guide.
+         */
+        function calculateRides() {
+            // Constant representing the fixed rate per single trip
+            const FARE_PER_RIDE = 1.50;
+
+            // Retrieve raw input value string directly to check for empty submissions
+            const budgetInputValue = document.getElementById('budgetInput').value.trim();
+            const resultDisplay = document.getElementById('result-display');
+
+            // LAB UPDATE: Check if the user leaves the budget box empty or types a negative number
+            if (budgetInputValue === "" || parseFloat(budgetInputValue) < 0) {
+                resultDisplay.style.color = "#d32f2f"; // Changes text color to error red
+                resultDisplay.innerText = "Please enter a valid positive dollar amount.";
+                return; // Cease execution immediately
+            }
+
+            // Convert valid input into decimal format for mathematical logic
+            const budget = parseFloat(budgetInputValue);
+
+            // Double check validation for non-numeric edge cases just in case
+            if (isNaN(budget)) {
+                resultDisplay.style.color = "#d32f2f";
+                resultDisplay.innerText = "Please enter a valid positive dollar amount.";
+                return;
+            }
+
+            // Perform integer division via rounding down to see complete affordable trips
+            const totalRides = Math.floor(budget / FARE_PER_RIDE);
+            
+            // Calculate left-over money accurate to 2 decimal places
+            const remainder = (budget - (totalRides * FARE_PER_RIDE)).toFixed(2);
+
+            // Display successful calculation results to the user
+            resultDisplay.style.color = "#004d40"; // Resets to correct status green
+            resultDisplay.innerText = `You can afford ${totalRides} bus rides with FJ$${remainder} remaining.`;
+        }
+    </script>
+
+</body>
+</html>
